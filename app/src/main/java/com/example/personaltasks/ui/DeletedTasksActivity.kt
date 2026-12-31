@@ -20,7 +20,6 @@ class DeletedTasksActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var taskAdapter: DeletedTaskAdapter
     private val taskController by lazy { TaskController() }
-    private val deletedTasks = mutableListOf<Task>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +28,6 @@ class DeletedTasksActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         taskAdapter = DeletedTaskAdapter(
-            deletedTasks,
             onItemClick = ::showTaskDetails,
             onItemLongClick = ::showContextMenu
         )
@@ -40,12 +38,8 @@ class DeletedTasksActivity : AppCompatActivity() {
     private fun loadDeletedTasks() {
         lifecycleScope.launch {
             runCatching { taskController.retrieveTasks(deleted = true) }
-                .onSuccess { tasks ->
-                    deletedTasks.clear()
-                    deletedTasks.addAll(tasks)
-                    taskAdapter.notifyDataSetChanged()
-                }
-                .onFailure { showError(it) }
+                .onSuccess(taskAdapter::submitList)
+                .onFailure(::showError)
         }
     }
 
@@ -77,15 +71,11 @@ class DeletedTasksActivity : AppCompatActivity() {
                     setResult(RESULT_OK)
                     finish()
                 }
-                .onFailure { showError(it) }
+                .onFailure(::showError)
         }
     }
 
     private fun showError(error: Throwable) {
-        Toast.makeText(
-            this,
-            error.localizedMessage ?: getString(R.string.error),
-            Toast.LENGTH_LONG
-        ).show()
+        Toast.makeText(this, error.localizedMessage ?: getString(R.string.error), Toast.LENGTH_LONG).show()
     }
 }
