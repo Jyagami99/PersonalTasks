@@ -6,7 +6,6 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.personaltasks.R
 import com.example.personaltasks.databinding.ActivityTaskFormBinding
@@ -15,7 +14,6 @@ import com.example.personaltasks.model.Task
 import com.example.personaltasks.model.TaskPriority
 import com.example.personaltasks.model.TaskStatus
 import java.time.LocalDate
-import java.util.Calendar
 
 class TaskFormActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTaskFormBinding
