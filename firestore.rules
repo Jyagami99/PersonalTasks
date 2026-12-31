@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow read: if ownsUser(userId);
+      allow create: if ownsUser(userId)
+        && request.resource.data.id == taskId
+        && request.resource.data.title is string
+        && request.resource.data.description is string
+        && request.resource.data.deadline is string
+        && request.resource.data.status is string
+        && request.resource.data.priority is string
+        && request.resource.data.deleted is bool;
+      allow update: if ownsUser(userId)
+        && resource.data.id == taskId
+        && request.resource.data.id == taskId
+        && request.resource.data.keys().hasOnly([
+          'id', 'title', 'description', 'deadline', 'status', 'priority', 'deleted'
+        ]);
+      allow delete: if ownsUser(userId);
+    }
+
+    // Legacy collection is intentionally inaccessible to mobile clients.
+    match /tasks/{taskId} {
+      allow read, write: if false;
+    }
+  }
+}
