@@ -16,7 +16,6 @@ data class Task(
 
 enum class TaskPriority(val value: String) {
     HIGH("high"), MEDIUM("medium"), LOW("low");
-
     companion object {
         fun from(value: String?): TaskPriority =
             entries.firstOrNull { it.value.equals(value, true) } ?: MEDIUM
@@ -25,7 +24,6 @@ enum class TaskPriority(val value: String) {
 
 enum class TaskStatus(val value: String) {
     PENDING("pending"), IN_PROGRESS("in_progress"), COMPLETED("completed");
-
     companion object {
         fun from(value: String?): TaskStatus =
             entries.firstOrNull { it.value.equals(value, true) } ?: PENDING
