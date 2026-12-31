@@ -1,7 +1,9 @@
 package com.example.personaltasks.ui
 
-sealed interface OnTaskClickListener {
-    fun onTaskClick(position: Int)
-    fun onRemoveClick(position: Int)
-    fun onEditClick(position: Int)
+import com.example.personaltasks.model.Task
+
+interface OnTaskClickListener {
+    fun onTaskClick(task: Task)
+    fun onRemoveClick(task: Task)
+    fun onEditClick(task: Task)
 }

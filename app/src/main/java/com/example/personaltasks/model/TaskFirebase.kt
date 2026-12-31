@@ -1,56 +1,52 @@
 package com.example.personaltasks.model
 
-import com.example.personaltasks.auth.AuthManager
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.tasks.await
 
-class TaskFirebase {
-    private val db = FirebaseFirestore.getInstance()
-    private val tasksCollection = db.collection("tasks")
+/** User-scoped Firestore data source. Legacy global documents require explicit migration. */
+class TaskFirebase(
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+) {
+    private fun tasksCollection() =
+        db.collection("users")
+            .document(requireNotNull(auth.currentUser?.uid) {
+                "An authenticated user is required to access tasks."
+            })
+            .collection("tasks")
 
-    fun addTask(task: Task, onComplete: (Boolean) -> Unit) {
-        val userId = AuthManager.getCurrentUserId() ?: return onComplete(false)
-        val newDoc = tasksCollection.document()
-        val newTask = task.copy(id = newDoc.id.hashCode())
-        newDoc.set(newTask.copy(id = newTask.id, deleted = false))
-            .addOnSuccessListener { onComplete(true) }
-            .addOnFailureListener { onComplete(false) }
+    suspend fun addTask(task: Task): Task {
+        val document = tasksCollection().document()
+        val saved = task.copy(id = document.id, deleted = false)
+        document.set(saved.toMap()).await()
+        return saved
     }
 
-    fun updateTask(task: Task, onComplete: (Boolean) -> Unit) {
-        tasksCollection
-            .whereEqualTo("id", task.id)
-            .get()
-            .addOnSuccessListener { docs ->
-                if (!docs.isEmpty) {
-                    val doc = docs.first()
-                    doc.reference.set(task)
-                        .addOnSuccessListener { onComplete(true) }
-                        .addOnFailureListener { onComplete(false) }
-                } else {
-                    onComplete(false)
-                }
+    suspend fun updateTask(task: Task) {
+        require(task.id.isNotBlank()) { "Task ID cannot be blank." }
+        tasksCollection().document(task.id).set(task.toMap()).await()
+    }
+
+    suspend fun deleteTask(taskId: String) {
+        require(taskId.isNotBlank()) { "Task ID cannot be blank." }
+        tasksCollection().document(taskId).update("deleted", true).await()
+    }
+
+    suspend fun restoreTask(taskId: String) {
+        require(taskId.isNotBlank()) { "Task ID cannot be blank." }
+        tasksCollection().document(taskId).update("deleted", false).await()
+    }
+
+    suspend fun getTasks(deleted: Boolean): List<Task> =
+        tasksCollection().whereEqualTo("deleted", deleted).get().await()
+            .documents.mapNotNull { document ->
+                document.toObject(Task::class.java)?.copy(id = document.id)
             }
-            .addOnFailureListener { onComplete(false) }
-    }
 
-    fun deleteTask(task: Task, onComplete: (Boolean) -> Unit) {
-        updateTask(task.copy(deleted = true), onComplete)
-    }
-
-    fun restoreTask(task: Task, onComplete: (Boolean) -> Unit) {
-        updateTask(task.copy(deleted = false), onComplete)
-    }
-
-    fun getTasks(deleted: Boolean, onResult: (List<Task>) -> Unit) {
-        tasksCollection
-            .whereEqualTo("deleted", deleted)
-            .get()
-            .addOnSuccessListener { result ->
-                val tasks = result.mapNotNull { it.toObject(Task::class.java) }
-                onResult(tasks)
-            }
-            .addOnFailureListener {
-                onResult(emptyList())
-            }
-    }
+    private fun Task.toMap(): Map<String, Any> = mapOf(
+        "id" to id, "title" to title, "description" to description,
+        "deadline" to deadline, "status" to status,
+        "deleted" to deleted, "priority" to priority
+    )
 }

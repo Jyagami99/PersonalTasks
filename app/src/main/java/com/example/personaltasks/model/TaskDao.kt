@@ -6,16 +6,16 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 
+/** Local persistence contract retained for a future offline-first implementation. */
 @Dao
 interface TaskDao {
-    @Insert
-    suspend fun createTask(task: Task): Long
-    @Update
-    suspend fun updateTask(task: Task): Int
-    @Delete
-    suspend fun deleteTask(task: Task): Int
-    @Query(value = "SELECT * FROM Task WHERE id = :id")
-    fun retrieveTask(id: Int): Task
-    @Query(value = "SELECT * FROM Task")
-    fun retrieveTasks(): MutableList<Task>
+    @Insert suspend fun createTask(task: TaskEntity): Long
+    @Update suspend fun updateTask(task: TaskEntity): Int
+    @Delete suspend fun deleteTask(task: TaskEntity): Int
+
+    @Query("SELECT * FROM tasks WHERE id = :id")
+    suspend fun retrieveTask(id: Long): TaskEntity?
+
+    @Query("SELECT * FROM tasks")
+    suspend fun retrieveTasks(): List<TaskEntity>
 }

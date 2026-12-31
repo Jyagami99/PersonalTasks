@@ -1,45 +1,15 @@
 package com.example.personaltasks.controller
 
-import android.util.Log
+import com.example.personaltasks.model.FirebaseTaskRepository
 import com.example.personaltasks.model.Task
-import com.example.personaltasks.model.TaskFirebase
+import com.example.personaltasks.model.TaskRepository
 
-class TaskController {
-    private val repository = TaskFirebase()
-
-    fun insertTask(task: Task) {
-        repository.addTask(task) { success ->
-            if (!success) {
-                Log.e("TaskController", "Erro ao inserir tarefa no Firebase")
-            }
-        }
-    }
-
-    fun updateTask(task: Task) {
-        repository.updateTask(task) { success ->
-            if (!success) {
-                Log.e("TaskController", "Erro ao atualizar tarefa no Firebase")
-            }
-        }
-    }
-
-    fun deleteTask(task: Task) {
-        repository.deleteTask(task) { success ->
-            if (!success) {
-                Log.e("TaskController", "Erro ao excluir tarefa no Firebase")
-            }
-        }
-    }
-
-    fun restoreTask(task: Task) {
-        repository.restoreTask(task) { success ->
-            if (!success) {
-                Log.e("TaskController", "Erro ao restaurar tarefa no Firebase")
-            }
-        }
-    }
-
-    fun retrieveTasks(deleted: Boolean, onResult: (List<Task>) -> Unit) {
-        repository.getTasks(deleted, onResult)
-    }
+class TaskController(
+    private val repository: TaskRepository = FirebaseTaskRepository()
+) {
+    suspend fun insertTask(task: Task): Task = repository.createTask(task)
+    suspend fun updateTask(task: Task) = repository.updateTask(task)
+    suspend fun deleteTask(task: Task) = repository.deleteTask(task.id)
+    suspend fun restoreTask(task: Task) = repository.restoreTask(task.id)
+    suspend fun retrieveTasks(deleted: Boolean): List<Task> = repository.getTasks(deleted)
 }

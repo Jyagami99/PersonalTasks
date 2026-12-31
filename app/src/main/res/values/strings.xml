@@ -12,7 +12,7 @@
     <string name="details">Detalhes</string>
     <string name="task_removed">Tarefa removida</string>
     <string name="task_list">Lista de Tarefas</string>
-    <string name="task_status">Status</string>">
+    <string name="task_status">Status</string>
     <string name="email">Email</string>
     <string name="password">Senha</string>
     <string name="enter">Entrar</string>
@@ -20,4 +20,12 @@
     <string name="deleted_tasks">Tarefas Excluídas</string>
     <string name="reactivate">Reativar</string>
     <string name="priority">Prioridade</string>
+    <string name="task_details">Detalhes da tarefa</string>
+    <string name="back">Voltar</string>
+    <string name="title_required">O título é obrigatório.</string>
+    <string name="invalid_date">Informe uma data válida no formato AAAA-MM-DD.</string>
+    <string name="task_restored">Tarefa restaurada.</string>
+    <string name="error">Não foi possível concluir a operação.</string>
+    <string name="credentials_required">Informe e-mail e senha.</string>
+    <string name="user_registered">Usuário registrado.</string>
 </resources>
