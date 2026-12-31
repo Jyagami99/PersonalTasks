@@ -3,45 +3,39 @@ package com.example.personaltasks.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.personaltasks.R
+import com.example.personaltasks.databinding.ItemTaskBinding
 import com.example.personaltasks.model.Task
 
 class DeletedTaskAdapter(
-    private val tasks: List<Task>,
     private val onItemClick: (Task) -> Unit,
     private val onItemLongClick: (View, Task) -> Unit
-) : RecyclerView.Adapter<DeletedTaskAdapter.ViewHolder>() {
+) : ListAdapter<Task, DeletedTaskAdapter.ViewHolder>(DeletedTaskDiffCallback()) {
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val title: TextView = itemView.findViewById(R.id.taskTitle)
-        private val deadline: TextView = itemView.findViewById(R.id.taskDeadline)
-
+    inner class ViewHolder(private val binding: ItemTaskBinding) :
+        RecyclerView.ViewHolder(binding.root) {
         fun bind(task: Task) {
-            title.text = task.title
-            deadline.text = task.deadline
-
-            itemView.setOnClickListener {
-                onItemClick(task)
-            }
-
-            itemView.setOnLongClickListener {
+            binding.taskTitle.text = task.title
+            binding.taskDeadline.text = task.deadline
+            binding.taskStatus.text = task.status
+            binding.root.setOnClickListener { onItemClick(task) }
+            binding.root.setOnLongClickListener {
                 onItemLongClick(it, task)
                 true
             }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_task, parent, false)
-        return ViewHolder(view)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        ViewHolder(ItemTaskBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(tasks[position])
-    }
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) =
+        holder.bind(getItem(position))
+}
 
-    override fun getItemCount(): Int = tasks.size
+private class DeletedTaskDiffCallback : DiffUtil.ItemCallback<Task>() {
+    override fun areItemsTheSame(oldItem: Task, newItem: Task) = oldItem.id == newItem.id
+    override fun areContentsTheSame(oldItem: Task, newItem: Task) = oldItem == newItem
 }
