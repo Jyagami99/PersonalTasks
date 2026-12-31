@@ -4,7 +4,6 @@ import com.example.personaltasks.model.FirebaseTaskRepository
 import com.example.personaltasks.model.Task
 import com.example.personaltasks.model.TaskRepository
 
-/** Compatibility façade for the XML Activities. Network failures are propagated to callers. */
 class TaskController(
     private val repository: TaskRepository = FirebaseTaskRepository()
 ) {
