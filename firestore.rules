@@ -24,7 +24,6 @@ service cloud.firestore {
       allow delete: if ownsUser(userId);
     }
 
-    // Legacy collection is intentionally inaccessible to mobile clients.
     match /tasks/{taskId} {
       allow read, write: if false;
     }
