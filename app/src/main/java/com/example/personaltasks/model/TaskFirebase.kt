@@ -4,10 +4,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
-/**
- * Firestore data source. Tasks are scoped to users/{uid}/tasks.
- * Existing documents in the legacy top-level tasks collection require an explicit migration.
- */
+/** User-scoped Firestore data source. Legacy global documents require explicit migration. */
 class TaskFirebase(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
