@@ -26,10 +26,6 @@
     <string name="invalid_date">Informe uma data válida no formato AAAA-MM-DD.</string>
     <string name="task_restored">Tarefa restaurada.</string>
     <string name="error">Não foi possível concluir a operação.</string>
-    <string name="task_details">Detalhes da tarefa</string>
-    <string name="back">Voltar</string>
-    <string name="title_required">O título é obrigatório.</string>
-    <string name="invalid_date">Informe uma data válida no formato AAAA-MM-DD.</string>
-    <string name="task_restored">Tarefa restaurada.</string>
-    <string name="error">Não foi possível concluir a operação.</string>
+    <string name="credentials_required">Informe e-mail e senha.</string>
+    <string name="user_registered">Usuário registrado.</string>
 </resources>
