@@ -15,8 +15,6 @@ roomVersion = "2.7.2"
 coroutinesVersion = "1.10.2"
 googleServices = "4.4.2"
 firebaseVersion = "33.15.0"
-firebaseAuth = "23.2.1"
-firebase-firestore = "25.1.4"
 androidxLifecycle = "2.8.7"
 coroutinesPlayServices = "1.10.2"
 coroutinesTest = "1.10.2"
@@ -45,6 +43,6 @@ firebase-firestore-ktx = { group = "com.google.firebase", name = "firebase-fires
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
-kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "parcelize" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
